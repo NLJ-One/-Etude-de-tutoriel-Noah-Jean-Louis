@@ -5,6 +5,7 @@ namespace App\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Blog;
 
 final class BlogController extends AbstractController
 {
@@ -36,6 +37,15 @@ final class BlogController extends AbstractController
     {
         return $this->render('blog/search.html.twig', [
             'controller_name' => 'BlogController',
+        ]);
+    }
+
+    #[Route('/edit/{id}', name: 'app_edit')]
+    public function edit(Blog $blogpost): Response
+    {
+        return $this->render('blog/edit.html.twig', [
+            'controller_name' => 'BlogController',
+            'blogpost' => $blogpost,
         ]);
     }
 }
