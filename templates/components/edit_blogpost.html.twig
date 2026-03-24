@@ -1,0 +1,29 @@
+<div {{ attributes }} class="p-4 border rounded">
+    <h3>Édition de l'article</h3>
+
+    <label>
+        Titre
+        <input
+            type="text"
+            name="blogpost.title"
+            value="{{ blogpost.title }}"
+            data-action="input->live#update"
+        />
+    </label>
+
+    <label>
+        Contenu
+        <textarea
+            name="blogpost.content"
+            data-action="input->live#update"
+        >{{ blogpost.content }}</textarea>
+    </label>
+
+    <button type="button" {{ live_action('save') }}>
+        Sauvegarder
+    </button>
+
+    {% if isSaved %}
+        <p class="text-success">Article enregistré.</p>
+    {% endif %}
+</div>
