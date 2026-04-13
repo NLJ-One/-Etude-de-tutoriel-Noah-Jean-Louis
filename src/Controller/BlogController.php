@@ -6,6 +6,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use App\Entity\Blog;
+use Symfony\UX\Chartjs\Builder\ChartBuilderInterface;
+use Symfony\UX\Chartjs\Model\Chart;
 
 final class BlogController extends AbstractController
 {
@@ -48,4 +50,6 @@ final class BlogController extends AbstractController
             'blogpost' => $blogpost,
         ]);
     }
+
+
 }
